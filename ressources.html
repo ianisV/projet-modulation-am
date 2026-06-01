@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ressources & Documents</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <div class="logo">⚡ Projet CIR1 — Modulation AM</div>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="theorie.html">Théorie</a></li>
+            <li><a href="simulation.html">Simulations</a></li>
+            <li><a href="pratique.html">Pratique</a></li>
+            <li><a href="ressources.html" class="active">Ressources</a></li>
+        </ul>
+    </div>
+</nav>
+
+<header class="hero">
+    <h1>Ressources & Documents</h1>
+    <p>Tous les documents, datasheets et liens utiles pour mener à bien le projet.</p>
+</header>
+
+<div class="container">
+
+    <section>
+        <h2>📄 Documents du projet</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>📘 Sujet du projet</h3>
+                <p>Énoncé complet — Conception d'un modulateur d'amplitude (CIR1).</p>
+                <a href="docs/Projet_CIR1_ModulationAM.pdf" target="_blank">Télécharger PDF →</a>
+            </div>
+            <div class="card">
+                <h3>📓 Cahier de laboratoire</h3>
+                <p>Planning détaillé sur 2 semaines, tableaux et étapes pratiques.</p>
+                <a href="docs/Cahier_Laboratoire_Modulation_AM.pdf" target="_blank">Télécharger PDF →</a>
+            </div>
+            <div class="card">
+                <h3>📝 Compte-rendu final</h3>
+                <p>Rapport de projet — à compléter en fin de semaine 2.</p>
+                <a href="docs/Rapport_Final.pdf" target="_blank">Télécharger PDF →</a>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>🔌 Datasheets des composants</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>AD633JNZ</h3>
+                <p>Multiplieur analogique 4 quadrants — Analog Devices.</p>
+                <a href="https://www.analog.com/media/en/technical-documentation/data-sheets/AD633.pdf" target="_blank">Datasheet officielle →</a>
+            </div>
+            <div class="card">
+                <h3>TL081</h3>
+                <p>Amplificateur opérationnel à entrée JFET — Texas Instruments.</p>
+                <a href="https://www.ti.com/lit/ds/symlink/tl081.pdf" target="_blank">Datasheet officielle →</a>
+            </div>
+            <div class="card">
+                <h3>1N4148</h3>
+                <p>Diode de commutation rapide à usage général.</p>
+                <a href="https://www.vishay.com/docs/81857/1n4148.pdf" target="_blank">Datasheet officielle →</a>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>💾 Fichiers LTSpice</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Modulateur AM</h3>
+                <p>Fichier .asc du schéma du modulateur sous LTSpice.</p>
+                <a href="docs/modulateur.asc" target="_blank">Télécharger .asc →</a>
+            </div>
+            <div class="card">
+                <h3>Démodulateur asynchrone</h3>
+                <p>Détecteur d'enveloppe avec diode 1N4148 et filtre RC.</p>
+                <a href="docs/demod_async.asc" target="_blank">Télécharger .asc →</a>
+            </div>
+            <div class="card">
+                <h3>Démodulateur synchrone</h3>
+                <p>Multiplieur AD633 + filtre passe-bas actif TL081.</p>
+                <a href="docs/demod_sync.asc" target="_blank">Télécharger .asc →</a>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>🔗 Liens utiles</h2>
+        <ul>
+            <li><a href="https://www.analog.com/en/products/ad633.html" target="_blank">Analog Devices — AD633</a></li>
+            <li><a href="https://www.analog.com/en/design-center/design-tools-and-calculators/ltspice-simulator.html" target="_blank">Téléchargement LTSpice</a></li>
+            <li><a href="https://fr.wikipedia.org/wiki/Modulation_d%27amplitude" target="_blank">Wikipédia — Modulation d'amplitude</a></li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>📬 Contact</h2>
+        <p><strong>Commanditaire :</strong> Justine PHILIPPE</p>
+        <p><strong>Bureau :</strong> IC2 C463</p>
+        <p><strong>Email :</strong> <a href="mailto:justine.philippe@junia.com">justine.philippe@junia.com</a></p>
+    </section>
+
+</div>
+
+<footer>
+    Projet CIR1 — JUNIA &copy; 2025 | <a href="index.html">Retour à l'accueil</a>
+</footer>
+
+</body>
+</html>

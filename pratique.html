@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pratique — Montage & Mesures</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <div class="logo">⚡ Projet CIR1 — Modulation AM</div>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="theorie.html">Théorie</a></li>
+            <li><a href="simulation.html">Simulations</a></li>
+            <li><a href="pratique.html" class="active">Pratique</a></li>
+            <li><a href="ressources.html">Ressources</a></li>
+        </ul>
+    </div>
+</nav>
+
+<header class="hero">
+    <h1>Montage & Mesures Pratiques</h1>
+    <p>Câblage sur breadboard, configuration du matériel et relevés expérimentaux en salle IC2 B904.</p>
+</header>
+
+<div class="container">
+
+    <section>
+        <h2>🧰 Matériel utilisé</h2>
+        <ul>
+            <li><span class="badge">×2</span> Multiplieurs AD633JNZ</li>
+            <li><span class="badge">×2</span> Amplificateurs opérationnels TL081</li>
+            <li><span class="badge">×1</span> Diode 1N4148</li>
+            <li>Résistances et condensateurs divers</li>
+            <li><span class="badge">×2</span> Breadboards</li>
+            <li>Générateur basse fréquence (GBF) — ×2 si possible</li>
+            <li>Oscilloscope numérique (avec fonction FFT)</li>
+            <li>Alimentation double ±15 V</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>🔌 Configuration matérielle</h2>
+        <h3>Alimentation</h3>
+        <p>Régler rigoureusement sur <strong>+15 V / −15 V</strong>, puis connecter toutes les masses (GND) ensemble.</p>
+
+        <h3>Générateurs basse fréquence</h3>
+        <ul>
+            <li><strong>GBF 1 :</strong> Signal modulant — 1 kHz, amplitude 2 V, offset V₀ = 4 V</li>
+            <li><strong>GBF 2 :</strong> Porteuse — 50 kHz, amplitude 5 V, sans offset</li>
+        </ul>
+
+        <h3>Oscilloscope</h3>
+        <ul>
+            <li>CH1 → u₁(t) (signal modulant)</li>
+            <li>CH2 → V<sub>s</sub>(t) (signal modulé)</li>
+            <li>Activer le <strong>mode XY</strong> pour visualiser le <em>trapèze de modulation</em></li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>📋 Relevés — Démodulation asynchrone</h2>
+        <table>
+            <tr><th>Point de mesure</th><th>Forme d'onde observée</th><th>Problèmes (bruit, offset)</th></tr>
+            <tr><td>Sortie diode (u<sub>d</sub>)</td><td>—</td><td>—</td></tr>
+            <tr><td>Sortie filtre RC (Y<sub>A</sub>)</td><td>—</td><td>—</td></tr>
+        </table>
+    </section>
+
+    <section>
+        <h2>🎵 Test sur bande audio (20 Hz – 20 kHz)</h2>
+        <p>Validation du cahier des charges : le système doit fonctionner sur tout le spectre audio.</p>
+        <table>
+            <tr><th>f<sub>m</sub> (Hz)</th><th>Amplitude entrée (V)</th><th>Amplitude sortie (V)</th><th>Gain (dB)</th><th>Distorsion ?</th></tr>
+            <tr><td>20</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>100</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>1 000</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>10 000</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>20 000</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        </table>
+    </section>
+
+    <section>
+        <h2>📈 Analyse spectrale (FFT)</h2>
+        <p>Utiliser la fonction <strong>Math/FFT</strong> de l'oscilloscope pour :</p>
+        <ul>
+            <li>Identifier la raie centrale à <strong>f<sub>p</sub></strong></li>
+            <li>Identifier les bandes latérales à <strong>f<sub>p</sub> ± f<sub>m</sub></strong></li>
+            <li>Mesurer la puissance relative des harmoniques (pureté du signal)</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>✅ Check-list rapport final</h2>
+        <ul>
+            <li>☐ Schémas théoriques et captures LTSpice</li>
+            <li>☐ Photos claires des oscillogrammes (export USB)</li>
+            <li>☐ Tableaux comparatifs Théorie / Simulation / Pratique</li>
+            <li>☐ Explication des écarts (tolérances, Slew Rate des AOP, etc.)</li>
+            <li>☐ Conclusion et bilan d'apprentissage</li>
+        </ul>
+    </section>
+
+</div>
+
+<footer>
+    Projet CIR1 — JUNIA &copy; 2025
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Théorie — Modulation AM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <div class="logo">⚡ Projet CIR1 — Modulation AM</div>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="theorie.html" class="active">Théorie</a></li>
+            <li><a href="simulation.html">Simulations</a></li>
+            <li><a href="pratique.html">Pratique</a></li>
+            <li><a href="ressources.html">Ressources</a></li>
+        </ul>
+    </div>
+</nav>
+
+<header class="hero">
+    <h1>Bases Théoriques</h1>
+    <p>Équations fondamentales de la modulation et démodulation d'amplitude.</p>
+</header>
+
+<div class="container">
+
+    <section>
+        <h2>📡 Principe de la modulation d'amplitude</h2>
+        <p>La modulation d'amplitude consiste à <strong>multiplier le signal porteur d'information</strong> (audio) par un signal sinusoïdal de haute fréquence appelé <strong>porteuse</strong>. L'amplitude de la porteuse varie alors selon l'allure du signal modulant.</p>
+    </section>
+
+    <section>
+        <h2>🧮 Équations fondamentales</h2>
+
+        <h3>Signal modulant (audio)</h3>
+        <div class="equation">u₁(t) = U<sub>m</sub> · cos(2π f<sub>m</sub> t)</div>
+
+        <h3>Signal porteuse (HF)</h3>
+        <div class="equation">u₂(t) = U<sub>p</sub> · cos(2π f<sub>p</sub> t)</div>
+
+        <h3>Signal modulé (sortie modulateur)</h3>
+        <div class="equation">V<sub>s</sub>(t) = k · ( u₁(t) + V₀ ) · u₂(t)</div>
+
+        <h3>Taux de modulation</h3>
+        <div class="equation">m = U<sub>m</sub> / V₀</div>
+        <p><strong>Condition :</strong> <code>m &lt; 1</code> pour éviter la <em>surmodulation</em> (distorsion irréversible).</p>
+
+        <h3>Mesure expérimentale du taux de modulation</h3>
+        <div class="equation">m = (V<sub>max</sub> − V<sub>min</sub>) / (V<sub>max</sub> + V<sub>min</sub>)</div>
+    </section>
+
+    <section>
+        <h2>🔁 Démodulation</h2>
+
+        <h3>a. Démodulation synchrone</h3>
+        <p>Le signal modulé est multiplié par une copie de la porteuse, puis filtré par un <strong>passe-bas</strong> pour récupérer le signal audio original. Elle nécessite une porteuse en phase avec celle de l'émission.</p>
+
+        <h3>b. Démodulation asynchrone (détecteur d'enveloppe)</h3>
+        <p>Plus simple : une <strong>diode</strong> redresse le signal modulé, puis un filtre <strong>RC</strong> extrait l'enveloppe.</p>
+        <p>Condition de dimensionnement :</p>
+        <div class="equation">1 / f<sub>p</sub>  ≪  R₁C₁  &lt;  1 / (2π f<sub>m</sub>)</div>
+    </section>
+
+    <section>
+        <h2>📊 Paramètres de test initiaux</h2>
+        <table>
+            <tr><th>Paramètre</th><th>Symbole</th><th>Valeur</th></tr>
+            <tr><td>Fréquence modulante</td><td>f<sub>m</sub></td><td>1 kHz</td></tr>
+            <tr><td>Fréquence porteuse</td><td>f<sub>p</sub></td><td>50 kHz</td></tr>
+            <tr><td>Amplitude modulante</td><td>U<sub>m</sub></td><td>2 V</td></tr>
+            <tr><td>Amplitude porteuse</td><td>U<sub>p</sub></td><td>5 V</td></tr>
+            <tr><td>Taux de modulation visé</td><td>m</td><td>0.5</td></tr>
+            <tr><td>Offset V₀</td><td>V₀</td><td>4 V (pour m = 0.5)</td></tr>
+        </table>
+    </section>
+
+</div>
+
+<footer>
+    Projet CIR1 — JUNIA &copy; 2025
+</footer>
+
+</body>
+</html>

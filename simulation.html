@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulations LTSpice</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <div class="logo">⚡ Projet CIR1 — Modulation AM</div>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="theorie.html">Théorie</a></li>
+            <li><a href="simulation.html" class="active">Simulations</a></li>
+            <li><a href="pratique.html">Pratique</a></li>
+            <li><a href="ressources.html">Ressources</a></li>
+        </ul>
+    </div>
+</nav>
+
+<header class="hero">
+    <h1>Simulations LTSpice</h1>
+    <p>Schémas, paramètres et validation du modulateur et démodulateur sous LTSpice.</p>
+</header>
+
+<div class="container">
+
+    <section>
+        <h2>⚙️ Paramètres de simulation</h2>
+        <p>Directive transitoire utilisée pour observer le signal AM :</p>
+        <pre>.tran 0 10m 0 1u
+
+V1: SINE(0 2 1000)      ; Signal audio (1 kHz, 2 V)
+V2: SINE(0 5 50000)     ; Porteuse (50 kHz, 5 V)</pre>
+    </section>
+
+    <section>
+        <h2>✅ Tableau de validation — Modulateur</h2>
+        <table>
+            <tr><th>Paramètre testé</th><th>Valeur théorique</th><th>Valeur LTSpice</th><th>Observations</th></tr>
+            <tr><td>Amplitude max (V<sub>max</sub>)</td><td>—</td><td>—</td><td>À compléter</td></tr>
+            <tr><td>Amplitude min (V<sub>min</sub>)</td><td>—</td><td>—</td><td>À compléter</td></tr>
+            <tr><td>Taux de modulation m</td><td>0.5</td><td>—</td><td>m = (V<sub>max</sub>−V<sub>min</sub>)/(V<sub>max</sub>+V<sub>min</sub>)</td></tr>
+        </table>
+    </section>
+
+    <section>
+        <h2>📏 Dimensionnement du détecteur d'enveloppe</h2>
+        <p>Pour une démodulation asynchrone correcte, la constante de temps τ = R₁C₁ doit vérifier :</p>
+        <div class="equation">1 / f<sub>p</sub>  ≪  R₁C₁  &lt;  1 / (2π f<sub>m</sub>)</div>
+        <ul>
+            <li>f<sub>p</sub> = 50 kHz → T<sub>p</sub> = 20 µs</li>
+            <li>f<sub>m</sub> = 1 kHz → T<sub>m</sub> = 1 ms</li>
+            <li>Plage utile pour τ : <strong>20 µs ≪ τ &lt; 159 µs</strong></li>
+        </ul>
+        <p><strong>Choix proposé :</strong> R₁ = 10 kΩ, C₁ = 10 nF → τ = 100 µs ✅</p>
+    </section>
+
+    <section>
+        <h2>🎚️ Démodulation synchrone — Filtre passe-bas</h2>
+        <p>Après multiplication par la porteuse, on obtient deux composantes : f<sub>m</sub> (audio utile) et 2f<sub>p</sub> (à éliminer).</p>
+        <p>Le filtre passe-bas actif à base de <strong>TL081</strong> doit avoir une fréquence de coupure :</p>
+        <ul>
+            <li>Supérieure à 20 kHz (laisser passer l'audio complet)</li>
+            <li>Très inférieure à 2 × 50 = 100 kHz</li>
+            <li><strong>f<sub>c</sub> ≈ 25–30 kHz</strong> (compromis)</li>
+        </ul>
+        <p>Note : pour ce projet, un réglage à <strong>10 kHz</strong> est suggéré pour le test à f<sub>m</sub> = 1 kHz.</p>
+    </section>
+
+    <section>
+        <h2>🧩 Composants simulés</h2>
+        <div class="cards">
+            <div class="card"><h3>AD633JNZ</h3><p>Multiplieur analogique 4 quadrants — cœur du modulateur et du démodulateur synchrone.</p></div>
+            <div class="card"><h3>TL081</h3><p>AOP JFET — utilisé pour le sommateur et le filtre passe-bas actif.</p></div>
+            <div class="card"><h3>1N4148</h3><p>Diode rapide — détecteur d'enveloppe (démodulation asynchrone).</p></div>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    Projet CIR1 — JUNIA &copy; 2025
+</footer>
+
+</body>
+</html>
